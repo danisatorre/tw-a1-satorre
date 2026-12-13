@@ -1,59 +1,67 @@
-# TwA1Satorre
+# TW-A1 · Perfil tipo «link in bio»
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Página de perfil personal con enlaces, al estilo de las de redes sociales, pensada primero para móvil y con tema claro y oscuro.
 
-## Development server
+Ejercicio de nivel fácil de Diseño de Interfaces Web hecho con **Angular** y **Tailwind CSS 4**.
 
-To start a local development server, run:
+## Instalación y ejecución
+
+Requisitos: Node.js LTS y npm (y Angular CLI: `npm install -g @angular/cli`).
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abre http://localhost:4200 en el navegador.
 
-## Code scaffolding
+Para generar la versión de producción: `npm run build`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Estructura de componentes
 
-```bash
-ng generate component component-name
+```
+src/
+├── styles.css                 (@import "tailwindcss" y variante dark por clase)
+└── app/
+    ├── app.ts / app.html      (botón de tema y composición)
+    ├── data/perfil.ts         (perfil, enlaces, redes y destacado)
+    ├── services/tema.ts       (señal del tema + localStorage)
+    └── components/            (standalone)
+        ├── perfil/            (foto redonda, nombre, usuario y bio)
+        ├── redes-sociales/    (fila de iconos)
+        ├── lista-enlaces/     (@for de enlaces)
+        ├── boton-enlace/      (botón grande con contador de clics)
+        └── destacado/         (tarjeta de último proyecto)
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+| Componente | Recibe | Qué hace |
+|---|---|---|
+| `Perfil` | perfil (input.required) | Foto rounded-full, nombre, usuario y biografía. |
+| `RedesSociales` | redes | Iconos SVG en una fila con @for. |
+| `ListaEnlaces` | enlaces | Recorre los 6 enlaces con @for y pasa cada uno a BotonEnlace. |
+| `BotonEnlace` | enlace | Botón grande; cuenta los clics con una señal y los guarda en localStorage. |
+| `Destacado` | destacado | Tarjeta del último proyecto. |
+| `TemaService` | — | Señal oscuro + effect que pone o quita la clase dark en <html> y la guarda en localStorage. |
 
-```bash
-ng generate --help
-```
+## Requisitos cubiertos
 
-## Building
+- Foto de perfil redonda, nombre, usuario y biografía.
+- 6 enlaces en botones grandes generados desde un array.
+- Iconos de redes sociales en una fila.
+- Tarjeta destacada de «último proyecto».
+- Botón para cambiar entre tema claro y oscuro.
+- Componentes standalone Perfil, ListaEnlaces, BotonEnlace y Destacado (y RedesSociales).
+- @for e input().
+- Mobile-first centrado con max-w-md y mx-auto.
+- Variante dark: de Tailwind controlada desde Angular.
+- Ampliaciones: preferencia de tema en localStorage y contador de clics de cada enlace.
 
-To build the project run:
+## Recursos
 
-```bash
-ng build
-```
+- Documentación oficial de Tailwind (tailwindcss.com/docs) y de Angular (angular.dev).
+- Las imágenes son ilustraciones SVG propias guardadas en `public/img`.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Origen del código
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- El código de este proyecto lo he hecho yo con ayuda de IA y de la documentación oficial de tailwind y Angular
+- La IA la he usado también para que me genere los svg que uso de imagenes en la web y para rellenar datos ficticios como por ejemplo en `src/data/perfil.ts`.
