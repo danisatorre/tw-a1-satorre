@@ -1,0 +1,15 @@
+<a
+  [href]="enlace().url"
+  target="_blank"
+  rel="noreferrer"
+  (click)="registrarClic()"
+  class="flex w-full items-center gap-4 rounded-2xl bg-white px-5 py-4 font-semibold shadow-sm ring-1 ring-black/5 transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-pink-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 dark:bg-slate-800 dark:ring-white/10 dark:hover:ring-pink-400"
+>
+  <span class="text-2xl" aria-hidden="true">{{ enlace().icono }}</span>
+  <span class="flex-1">{{ enlace().titulo }}</span>
+  @if (clics() > 0) {
+    <span class="rounded-full bg-pink-100 px-2 py-0.5 text-xs font-bold text-pink-700 dark:bg-pink-500/20 dark:text-pink-300">
+      {{ clics() }} {{ clics() === 1 ? 'clic' : 'clics' }}
+    </span>
+  }
+</a>

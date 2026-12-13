@@ -1,0 +1,17 @@
+<ul class="flex justify-center gap-4">
+  @for (red of redes(); track red.nombre) {
+    <li>
+      <a
+        [href]="red.url"
+        target="_blank"
+        rel="noreferrer"
+        [attr.aria-label]="red.nombre"
+        class="grid h-11 w-11 place-items-center rounded-full bg-white text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:text-pink-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 dark:bg-slate-800 dark:text-slate-200 dark:hover:text-pink-400"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path [attr.d]="red.icono" />
+        </svg>
+      </a>
+    </li>
+  }
+</ul>
