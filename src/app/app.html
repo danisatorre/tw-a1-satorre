@@ -1,5 +1,16 @@
 <div class="min-h-screen bg-gradient-to-b from-orange-50 to-pink-100 text-slate-900 transition-colors duration-300 dark:from-slate-900 dark:to-slate-950 dark:text-slate-100">
   <main class="mx-auto flex max-w-md flex-col gap-8 px-4 pb-12 pt-6 sm:max-w-lg">
+    <div class="flex justify-end">
+      <button
+        type="button"
+        (click)="tema.alternar()"
+        class="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-sm transition hover:bg-orange-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 dark:bg-slate-800 dark:hover:bg-slate-700"
+        [attr.aria-label]="tema.oscuro() ? 'Activar tema claro' : 'Activar tema oscuro'"
+      >
+        <span aria-hidden="true">{{ tema.oscuro() ? '☀️' : '🌙' }}</span>
+        {{ tema.oscuro() ? 'Claro' : 'Oscuro' }}
+      </button>
+    </div>
     <app-perfil [perfil]="perfil" />
     <app-redes-sociales [redes]="redes" />
     <app-lista-enlaces [enlaces]="enlaces" />
